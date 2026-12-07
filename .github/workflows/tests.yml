@@ -176,3 +176,33 @@ jobs:
         composer global require friendsofphp/php-cs-fixer
         ~/.composer/vendor/bin/php-cs-fixer fix --dry-run --diff --verbose
       continue-on-error: true
+
+  docs:
+    runs-on: ubuntu-latest
+    name: API Reference
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        fetch-tags: true
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+
+    - name: Generate API reference
+      id: docs
+      run: |
+        VERSION=$(git describe --tags --always | sed 's/^v//')
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+        CB_VERSION="${VERSION}" ruby ./bin/docs.rb
+
+    - name: Upload API reference artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: docs-${{ steps.docs.outputs.version }}
+        path: |
+          build/couchbase-php-client-opentelemetry-*/**/*
