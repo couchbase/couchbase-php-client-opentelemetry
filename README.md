@@ -5,6 +5,11 @@ Couchbase PHP SDK's observability interfaces (`RequestTracer`, `RequestSpan`, `M
 and `ValueRecorder`), enabling distributed tracing and metrics export via the OpenTelemetry
 ecosystem.
 
+## Documentation
+
+- [API Reference](https://docs.couchbase.com/sdk-api/couchbase-php-client-opentelemetry/)
+- [Couchbase PHP SDK Documentation](https://docs.couchbase.com/php-sdk/current/hello-world/overview.html)
+
 ## Requirements
 
 - PHP 8.2+
